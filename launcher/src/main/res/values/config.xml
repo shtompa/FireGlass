@@ -1,0 +1,49 @@
+<resources>
+    <!-- Dock apps, left to right. Missing or disabled packages are skipped.
+         Overridable via remote Menu key or dock.txt -->
+    <string-array name="dock_packages">
+        <item>com.amazon.firetv.youtube</item>
+        <item>com.netflix.ninja</item>
+        <item>in.startv.hotstar</item>
+        <item>com.amazon.firebat</item>
+    </string-array>
+
+    <!-- Never shown in the grid: Amazon internal background components & bloatware -->
+    <string-array name="hidden_packages">
+        <item>com.amazon.avod</item>
+        <item>com.amazon.tv.launcher</item>
+        <item>com.amazon.audiohome</item>
+        <item>com.amazon.firetv.troubleshooting</item>
+        <item>com.amazon.ftv.profilepicker</item>
+        <item>com.amazon.ftv.screensaver</item>
+        <item>com.amazon.hedwig</item>
+        <item>com.amazon.smarthomemapviewapp</item>
+        <item>com.amazon.ssm</item>
+        <item>com.amazon.whasettings</item>
+        <item>com.amazon.shoptv.firetv.client</item>
+        <item>com.amazon.shoptv.client</item>
+        <item>com.amazon.alexashopping</item>
+        <item>com.amazon.tahoe</item>
+        <item>com.amazon.imdb.tv.android.app</item>
+        <item>com.imdb.livingroom.firetv</item>
+        <item>com.amazon.minitv.android.app</item>
+        <item>com.amazon.bueller.photos</item>
+        <item>com.amazon.bueller.music</item>
+        <item>com.amazon.kor.demo</item>
+        <item>com.amazon.naatyam</item>
+        <item>com.amazon.tmm.tutorial</item>
+        <item>com.amazon.storm.lightning.tutorial</item>
+        <item>com.amazon.gamehub</item>
+        <item>com.amazon.aria</item>
+        <item>com.amazon.venezia</item>
+        <item>com.android.providers.downloads.ui</item>
+        <item>com.android.inputmethod.pinyin</item>
+        <item>com.amazon.tv.settings.v2</item>
+        <item>com.amazon.tv.livetv</item>
+        <item>com.amazon.franktvinput</item>
+        <item>com.amazon.tv.devicecontrol</item>
+        <item>com.amazon.tv.parentalcontrols</item>
+        <item>com.amazon.ftv.xpicker</item>
+        <item>com.android.settings</item>
+    </string-array>
+</resources>

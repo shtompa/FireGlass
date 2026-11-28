@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <!-- Dark Background Gradient -->
+    <radialGradient id="bg-glow" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#181c24" />
+      <stop offset="60%" stop-color="#0c0e12" />
+      <stop offset="100%" stop-color="#050608" />
+    </radialGradient>
+
+    <!-- Warm Back-Ambient Glow for Emblem -->
+    <radialGradient id="amber-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff7a18" stop-opacity="0.38" />
+      <stop offset="60%" stop-color="#e65100" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#ff9100" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Chrome / Glass Steel Gradients -->
+    <linearGradient id="metal-silver" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f7fa" />
+      <stop offset="25%" stop-color="#b0b5bc" />
+      <stop offset="50%" stop-color="#545b66" />
+      <stop offset="75%" stop-color="#8a9199" />
+      <stop offset="100%" stop-color="#32363d" />
+    </linearGradient>
+
+    <linearGradient id="silver-bevel" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#7a828e" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#1e2229" stop-opacity="0.8" />
+    </linearGradient>
+
+    <!-- Amber Fire & Smoked Glass Gradients -->
+    <linearGradient id="fire-gradient" x1="20%" y1="100%" x2="80%" y2="0%">
+      <stop offset="0%" stop-color="#691404" />
+      <stop offset="25%" stop-color="#c43806" />
+      <stop offset="55%" stop-color="#f26a1b" />
+      <stop offset="85%" stop-color="#ffaa3b" />
+      <stop offset="100%" stop-color="#ffe699" />
+    </linearGradient>
+
+    <linearGradient id="fire-inner-flame" x1="0%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#d83a00" />
+      <stop offset="50%" stop-color="#ff7700" />
+      <stop offset="85%" stop-color="#ffb834" />
+      <stop offset="100%" stop-color="#fff5c0" />
+    </linearGradient>
+
+    <linearGradient id="amber-bevel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffb366" stop-opacity="0.9" />
+      <stop offset="45%" stop-color="#cc5200" stop-opacity="0.6" />
+      <stop offset="100%" stop-color="#3d1400" stop-opacity="0.9" />
+    </linearGradient>
+
+    <!-- Glass Rim Highlight -->
+    <linearGradient id="rim-light" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.25" />
+      <stop offset="40%" stop-color="#ffffff" stop-opacity="0.05" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.12" />
+    </linearGradient>
+
+    <!-- Drop Shadow / Glow Filters -->
+    <filter id="shadow-main" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#000000" flood-opacity="0.85" />
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#ff5500" flood-opacity="0.3" />
+    </filter>
+
+    <filter id="flame-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Squircle / Rounded Dark Background -->
+  <rect x="0" y="0" width="800" height="800" rx="160" ry="160" fill="url(#bg-glow)" />
+  <rect x="2" y="2" width="796" height="796" rx="158" ry="158" fill="none" stroke="url(#rim-light)" stroke-width="3" />
+
+  <!-- Warm Backlight Glow behind Logo -->
+  <circle cx="430" cy="400" r="260" fill="url(#amber-glow)" />
+
+  <!-- ==================== EMBLEM (FG MONOGRAM) ==================== -->
+  <!-- Centered perfectly in 800x800 tile (shifted down slightly for visual balance) -->
+  <g transform="translate(-10, 15)" filter="url(#shadow-main)">
+    
+    <!-- === 'F' ELEMENT (Left Arm & Pillar) === -->
+    <path d="M 280 252 
+             L 395 252 
+             L 355 316 
+             L 316 316 
+             L 316 384 
+             L 375 384 
+             L 348 438 
+             L 316 438 
+             L 316 540 
+             C 316 575 292 602 280 612 
+             C 280 580 280 290 280 252 Z" fill="#1c2027" stroke="#2f3540" stroke-width="2" stroke-linejoin="round" />
+
+    <!-- 'F' Face with Chrome Metallic Gradient -->
+    <path d="M 284 256 
+             L 390 256 
+             L 357 312 
+             L 320 312 
+             L 320 388 
+             L 370 388 
+             L 345 434 
+             L 320 434 
+             L 320 535 
+             C 320 558 305 578 296 588 
+             L 284 256 Z" fill="url(#metal-silver)" />
+
+    <!-- 'F' Inner Reflection Highlight -->
+    <path d="M 284 256 L 390 256 L 357 274 L 302 274 L 302 570 C 298 564 294 555 294 546 L 294 280 L 284 256 Z" fill="url(#silver-bevel)" opacity="0.75" />
+    <polygon points="320,388 370,388 358,406 320,406" fill="#ffffff" opacity="0.35" />
+
+    <!-- === 'G' ELEMENT & INTEGRATED FLAME === -->
+    <!-- Flame Plume rising from G top crest -->
+    <g filter="url(#flame-glow)">
+      <!-- Base Fire Form -->
+      <path d="M 470 290 
+               C 500 230 525 210 528 170 
+               C 542 210 550 235 536 268 
+               C 548 245 558 242 556 285 
+               C 555 298 546 315 532 328 
+               C 512 300 488 292 470 290 Z" fill="url(#fire-gradient)" />
+      <!-- Inner Flame Core -->
+      <path d="M 488 285 
+               C 508 244 524 230 528 194 
+               C 534 225 538 242 528 266 
+               C 537 252 544 254 542 284 
+               C 540 295 532 308 522 316 
+               C 510 300 498 290 488 285 Z" fill="url(#fire-inner-flame)" />
+    </g>
+
+    <!-- 'G' Outer Crest Arch -->
+    <path d="M 345 372 
+             C 365 300 422 252 505 252 
+             C 535 252 558 260 575 274 
+             C 555 296 544 322 534 330 
+             C 522 320 505 314 485 314 
+             C 432 314 394 350 380 405 
+             C 365 393 354 382 345 372 Z" fill="url(#fire-gradient)" stroke="#ff9d42" stroke-width="1.5" stroke-opacity="0.6" />
+
+    <!-- 'G' Glass Highlight on Arch -->
+    <path d="M 372 345 
+             C 402 290 448 266 502 266 
+             C 525 266 546 272 562 284 
+             C 550 298 538 316 525 324 
+             C 512 318 498 314 482 314 
+             C 438 314 402 342 388 382 
+             C 381 368 375 358 372 345 Z" fill="url(#amber-bevel)" opacity="0.65" />
+
+    <!-- 'G' Main Lower Bowl -->
+    <path d="M 378 405 
+             C 394 480 445 534 522 534 
+             C 576 534 624 498 642 445 
+             L 545 445 
+             L 545 400 
+             L 692 400 
+             L 692 445 
+             C 685 530 620 600 518 600 
+             C 410 600 338 525 318 438 
+             C 340 430 362 418 378 405 Z" fill="url(#fire-gradient)" />
+
+    <!-- 'G' Facet Crease -->
+    <path d="M 334 445 
+             C 356 515 422 575 518 575 
+             C 600 575 658 520 668 445 
+             L 568 445 
+             L 568 424 
+             L 666 424 
+             C 655 375 620 335 570 305 
+             C 564 316 555 328 544 336 
+             C 590 370 615 410 615 455 
+             C 615 520 565 560 505 560 
+             C 435 560 382 510 368 445 Z" fill="url(#amber-bevel)" opacity="0.45" />
+
+    <!-- Polished Glass Edge Glint -->
+    <path d="M 400 510 C 438 548 480 562 525 562 C 585 562 635 525 652 465 L 638 465 C 622 510 580 544 525 544 C 478 544 438 525 408 495 Z" fill="#ffffff" opacity="0.4" />
+  </g>
+</svg>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One 204x144dp cell: a 180x101dp (16:9) tile with 12dp side gutters, name underneath -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="204dp"
+    android:layout_height="144dp"
+    android:clipChildren="false">
+
+    <com.firetv.fireglass.RoundedTileLayout
+        android:id="@+id/tile"
+        android:layout_width="180dp"
+        android:layout_height="101dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/tile_bg">
+
+        <ImageView
+            android:id="@+id/banner"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop" />
+
+        <ImageView
+            android:id="@+id/icon"
+            android:layout_width="68dp"
+            android:layout_height="68dp"
+            android:layout_gravity="center"
+            android:scaleType="fitCenter"
+            android:adjustViewBounds="true"
+            android:visibility="gone" />
+
+        <!-- Liquid glass focus overlay (Apple TV frosted sheen + hairline rim) -->
+        <View
+            android:id="@+id/glass_focus"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/glass_box"
+            android:visibility="gone" />
+    </com.firetv.fireglass.RoundedTileLayout>
+
+    <TextView
+        android:id="@+id/label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="124dp"
+        android:alpha="0"
+        android:ellipsize="end"
+        android:gravity="center_horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:singleLine="true"
+        android:textColor="#E6FFFFFF"
+        android:textSize="13sp" />
+</FrameLayout>

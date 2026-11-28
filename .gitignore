@@ -1,0 +1,79 @@
+# Build and intermediate outputs
+build/
+*.idsig
+bin/fireglass-aligned.apk
+
+# Large portable toolchains (downloadable via bin/setup_build_env.sh)
+bin/tools/jdk-17/
+bin/tools/android-sdk/
+bin/platform-tools/
+
+# Proprietary / third-party test APKs
+bin/amazon_launcher.apk
+install/
+
+# Temporary XML dumps and test captures
+fg_grid.xml
+fg_ui.xml
+fg_ui2.xml
+ui_active.xml
+ui_bottom.xml
+ui_leanback.xml
+bin/ui_grid.xml
+screen_fg.png
+screen_fireglass.png
+screen_grid.png
+screen_perf.png
+bin/test.png
+bin/test_fixed.png
+bin/test_fixed.svg
+bin/app_actions.png
+bin/apps_menu.png
+bin/daemon_modal.png
+bin/dev_screen.png
+bin/dock_focus.png
+bin/focus_restart.png
+bin/focus_sleep.png
+bin/grid2_live.png
+bin/grid_live.png
+bin/grid_new.png
+bin/hidden_apps_dialog.png
+bin/home_live.png
+bin/home_new.png
+bin/hud.png
+bin/live_screen.png
+bin/mx_focus.png
+bin/resolver.png
+bin/restart_dialog.png
+bin/restart_modal_live.png
+bin/restart_new.png
+bin/screen_obsidian.png
+bin/screensaver.png
+bin/settings_10cards.png
+bin/settings_clean.png
+bin/settings_live.png
+bin/settings_new_live.png
+
+# Keystores and certificates
+*.keystore
+*.jks
+bin/*.keystore
+bin/*.jks
+
+# Internal planning and doc artifacts
+docs/
+
+# Local diagnostic and maintenance scripts
+firetv_health_check.sh
+firetv_launcher.sh
+firetv_quick_boost.sh
+firetv_tool.sh
+home_interceptor.sh
+
+# OS and Editor files
+.DS_Store
+*.swp
+*.bak
+.idea/
+.gradle/
+*.iml

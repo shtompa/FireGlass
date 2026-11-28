@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">FireGlass</string>
+    <string name="appstore">Appstore</string>
+    <string name="settings">Settings</string>
+    <string name="a11y_label">FireGlass Home Interceptor</string>
+    <string name="a11y_description">Redirects the Alexa remote Home button to FireGlass.</string>
+</resources>
