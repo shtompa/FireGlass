@@ -1,0 +1,127 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  quality:
+    name: Quality Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify Git hooks syntax and permissions
+        run: |
+          for hook in .githooks/*; do
+            test -x "$hook" || { echo "Hook is not executable: $hook"; exit 1; }
+            bash -n "$hook"
+          done
+
+      - name: Check shell script syntax
+        run: |
+          sh -n bin/fireglass_daemon.sh
+          bash -n build_fireglass.sh
+          bash -n bin/setup_build_env.sh
+          bash -n bin/start_fireglass_daemon.sh
+
+      - name: Lint shell scripts with ShellCheck
+        uses: ludeeus/action-shellcheck@00cae500b08a931fb5698e11e79bfbd38e612a38 # 2.0.0
+        with:
+          scandir: .
+          severity: error
+          ignore_paths: build bin/tools bin/platform-tools .git
+
+      - name: Validate XML files
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq libxml2-utils >/dev/null
+          find launcher/src/main -name "*.xml" -print0 | xargs -0 -r xmllint --noout
+
+      - name: Validate workflow YAML files
+        run: |
+          python3 -c '
+          import glob, sys, yaml
+          for path in sorted(glob.glob(".github/workflows/*.yml")):
+              with open(path, "r", encoding="utf-8") as f:
+                  yaml.safe_load(f)
+              print(f"OK: {path}")
+          '
+
+  build-check:
+    name: Android Build Check
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Download Android build-tools and platform 28
+        run: |
+          mkdir -p "$RUNNER_TEMP/android-sdk/build-tools" "$RUNNER_TEMP/android-sdk/platforms"
+          curl -fsSL -o "$RUNNER_TEMP/build-tools.zip" \
+            "https://dl.google.com/android/repository/build-tools_r33.0.2-linux.zip"
+          unzip -q -o "$RUNNER_TEMP/build-tools.zip" -d "$RUNNER_TEMP/android-sdk/build-tools"
+          curl -fsSL -o "$RUNNER_TEMP/platform-28.zip" \
+            "https://dl.google.com/android/repository/platform-28_r06.zip"
+          unzip -q -o "$RUNNER_TEMP/platform-28.zip" -d "$RUNNER_TEMP/android-sdk/platforms"
+          rm -f "$RUNNER_TEMP/build-tools.zip" "$RUNNER_TEMP/platform-28.zip"
+
+      - name: Compile resources and Java sources
+        run: |
+          BUILD_TOOLS="$RUNNER_TEMP/android-sdk/build-tools/android-13"
+          ANDROID_JAR="$RUNNER_TEMP/android-sdk/platforms/android-9/android.jar"
+          if [ ! -f "$ANDROID_JAR" ]; then
+            ANDROID_JAR="$(find "$RUNNER_TEMP/android-sdk/platforms" -name android.jar | head -n 1)"
+          fi
+          LIBS_DIR="bin/tools/libs"
+
+          rm -rf build
+          mkdir -p build/compiled_res build/gen build/obj build/apk
+
+          "$BUILD_TOOLS/aapt2" compile --dir launcher/src/main/res -o build/compiled_res/
+          if [ -d "$LIBS_DIR/res" ]; then
+            "$BUILD_TOOLS/aapt2" compile --dir "$LIBS_DIR/res" -o build/compiled_res/
+          fi
+
+          # shellcheck disable=SC2046
+          "$BUILD_TOOLS/aapt2" link -I "$ANDROID_JAR" \
+            --min-sdk-version 22 \
+            --target-sdk-version 28 \
+            --version-code 1 \
+            --version-name "1.0" \
+            --manifest launcher/src/main/AndroidManifest.xml \
+            --java build/gen \
+            --extra-packages androidx.recyclerview:androidx.core:androidx.customview \
+            -A launcher/src/main/assets \
+            -o build/apk/base.apk \
+            --auto-add-overlay \
+            $(find build/compiled_res -name "*.flat")
+
+          JAR_LIBS="$(find "$LIBS_DIR" -name "*.jar" | paste -sd ":" -)"
+          # shellcheck disable=SC2046
+          javac -source 1.8 -target 1.8 \
+            -cp "$ANDROID_JAR:$JAR_LIBS" \
+            -d build/obj \
+            $(find build/gen launcher/src/main/java -name "*.java")

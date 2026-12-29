@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Enforce Conventional Commits format.
+# Installed via: git config core.hooksPath .githooks
+
+MSG_FILE="${1:-}"
+if [ -z "$MSG_FILE" ] || [ ! -f "$MSG_FILE" ]; then
+  exit 0
+fi
+
+# Read the first non-comment, non-empty line
+SUBJECT="$(grep -vE '^#|^$' "$MSG_FILE" | head -n 1 || true)"
+if [ -z "$SUBJECT" ]; then
+  echo "[commit-msg] ERROR: Commit message cannot be empty." >&2
+  exit 1
+fi
+
+# Allow Git-generated merge/revert/fixup commits
+if [[ "$SUBJECT" =~ ^(Merge\ |Revert\ \"|fixup!\ |squash!\ ) ]]; then
+  exit 0
+fi
+
+TYPES="feat|fix|refactor|perf|test|docs|style|chore|ci|build|revert"
+PATTERN="^(${TYPES})(\([a-z0-9._/-]+\))?(!)?: .{1,}$"
+
+if [[ ! "$SUBJECT" =~ $PATTERN ]]; then
+  cat >&2 <<'EOF'
+[commit-msg] ERROR: Invalid commit message format.
+Expected Conventional Commits:
+  <type>(<optional-scope>): <imperative summary>
+
+Allowed types: feat, fix, refactor, perf, test, docs, style, chore, ci, build, revert
+Examples:
+  feat(home): add quick launch shortcut
+  fix(daemon): guard against empty logcat lines
+  chore(ci): pin workflow actions to commit SHAs
+EOF
+  printf "Got: %s\n" "$SUBJECT" >&2
+  exit 1
+fi
+
+if [ "${#SUBJECT}" -gt 72 ]; then
+  printf "[commit-msg] ERROR: Subject line exceeds 72 characters (%d chars).\n" "${#SUBJECT}" >&2
+  exit 1
+fi
+
+if [[ "$SUBJECT" == *"." ]]; then
+  echo "[commit-msg] ERROR: Subject line must not end with a trailing period." >&2
+  exit 1
+fi

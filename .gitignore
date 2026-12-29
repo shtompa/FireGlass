@@ -54,11 +54,19 @@ bin/settings_clean.png
 bin/settings_live.png
 bin/settings_new_live.png
 
-# Keystores and certificates
+# Keystores, certificates, and secrets
 *.keystore
 *.jks
+*.p12
+*.pfx
+*.pem
+*.key
+*.secret
 bin/*.keystore
 bin/*.jks
+.env
+.env.*
+!.env.example
 
 # Internal planning and doc artifacts
 docs/
