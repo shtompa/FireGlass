@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Prevent direct pushes to protected branches.
+# Installed via: git config core.hooksPath .githooks
+
+PROTECTED_BRANCHES=("refs/heads/main" "refs/heads/master" "refs/heads/develop")
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ -z "$remote_ref" ] && continue
+  for protected in "${PROTECTED_BRANCHES[@]}"; do
+    if [ "$remote_ref" = "$protected" ]; then
+      printf "[pre-push] ERROR: Direct push to %s is blocked. Push a feature branch and open a Pull Request.\n" "$remote_ref" >&2
+      exit 1
+    fi
+  done
+done

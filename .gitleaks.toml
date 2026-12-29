@@ -1,0 +1,17 @@
+title = "FireGlass Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Ignore vendored binary artifacts and build caches"
+paths = [
+  '''^build/''',
+  '''^bin/tools/''',
+  '''^bin/platform-tools/''',
+  '''\.apk$''',
+  '''\.jar$''',
+  '''\.aar$''',
+  '''\.png$''',
+  '''\.ttf$''',
+]
